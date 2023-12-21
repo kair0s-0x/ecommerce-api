@@ -1,6 +1,9 @@
 const {
   createCategory,
   updateCategoryById,
+  deleteCategoryById,
+  getCategoryById,
+  getAllCategories,
 } = require("../controller/category.controller");
 const { authMiddleware, isAdmin } = require("../middlewares/authMiddleware");
 const router = require("express").Router();
@@ -18,5 +21,26 @@ router.post("/", authMiddleware, isAdmin, createCategory);
  * @access  Private/Admin
  */
 router.put("/:id", authMiddleware, isAdmin, updateCategoryById);
+
+/**
+ * @desc    Get category by id
+ * @route   GET /api/v1/category/:id
+ * @access  Public
+ */
+router.get("/:id", getCategoryById);
+
+/**
+ * @desc    Get all categories
+ * @route   GET /api/v1/category
+ * @access  Public
+ */
+router.get("/", getAllCategories);
+
+/**
+ * @desc    Delete category by id
+ * @route   DELETE /api/v1/category/:id
+ * @access  Private/Admin
+ */
+router.delete("/:id", authMiddleware, isAdmin, deleteCategoryById);
 
 module.exports = router;
